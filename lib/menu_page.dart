@@ -1,6 +1,7 @@
 import 'package:basic_widgets/counter_app.dart';
 import 'package:basic_widgets/grid_view_example.dart';
 import 'package:basic_widgets/home_page.dart';
+import 'package:basic_widgets/input_widgets_example.dart';
 import 'package:basic_widgets/list_view_example.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -65,6 +66,19 @@ class MenuPage extends StatelessWidget {
                 );
               },
               child: Text('Counter App'),
+            ),
+            //Counter App
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        InputWidgetsExample(),
+                  ),
+                );
+              },
+              child: Text('Input Widgets'),
             ),
           ],
         ),
