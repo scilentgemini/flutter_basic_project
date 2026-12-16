@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+enum Gender { male, female }
+
 class InputWidgetsExample extends StatefulWidget {
   const InputWidgetsExample({super.key});
 
@@ -12,6 +14,7 @@ class _InputWidgetsExampleState
     extends State<InputWidgetsExample> {
   final nameController = TextEditingController();
   bool checked = false;
+  Gender gender = Gender.male;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +48,37 @@ class _InputWidgetsExampleState
                     });
                   },
                 ),
-                Text('Learning Flutter?')
+                Text('Learning Flutter?'),
+              ],
+            ),
+            Row(
+              children: [
+                RadioGroup<Gender>(
+                  groupValue: gender,
+                  onChanged: (value) {
+                    setState(() {
+                      gender = value!;
+                    });
+                  },
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Radio<Gender>(value: Gender.male),
+                          Text('Male'),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Radio<Gender>(value: Gender.female),
+                          Text('Female'),
+                        ],
+                      ),
+                    ],
+                  )
+                ),
+
               ],
             ),
           ],
