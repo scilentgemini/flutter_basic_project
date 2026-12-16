@@ -15,6 +15,19 @@ class _InputWidgetsExampleState
   final nameController = TextEditingController();
   bool checked = false;
   Gender gender = Gender.male;
+  final countries = [
+    'Australia',
+    'Bangladesh',
+    'Canada',
+    'Denmark',
+    'Egypt',
+    'France',
+    'Japan',
+    'Nepal',
+    'Portugal',
+    'Sweden',
+  ];
+  String? country;
 
   @override
   Widget build(BuildContext context) {
@@ -61,25 +74,48 @@ class _InputWidgetsExampleState
                     });
                   },
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment:
+                        CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          Radio<Gender>(value: Gender.male),
+                          Radio<Gender>(
+                            value: Gender.male,
+                          ),
                           Text('Male'),
                         ],
                       ),
                       Row(
                         children: [
-                          Radio<Gender>(value: Gender.female),
+                          Radio<Gender>(
+                            value: Gender.female,
+                          ),
                           Text('Female'),
                         ],
                       ),
                     ],
-                  )
+                  ),
                 ),
-
               ],
+            ),
+            DropdownButton<String>(
+              isExpanded: true,
+              hint: Text('Select your country'),
+              value: country,
+              items: countries
+                  .map(
+                    (e) =>
+                        DropdownMenuItem<String>(
+                          value: e,
+                          child: Text(e),
+                        ),
+                  )
+                  .toList(),
+              onChanged: (value) {
+                setState(() {
+                  country = value;
+                });
+              },
             ),
           ],
         ),
